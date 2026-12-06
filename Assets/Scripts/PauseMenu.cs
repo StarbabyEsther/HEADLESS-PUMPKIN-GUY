@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -21,6 +22,12 @@ public class PauseMenu : MonoBehaviour
     {
         container.SetActive(false);
         Time.timeScale = 1;
+    }
+
+    public void RetryButton()
+    {
+         Time.timeScale = 1;
+         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void MainMenuButton()
