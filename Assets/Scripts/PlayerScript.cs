@@ -54,7 +54,7 @@ public class PlayerScript : MonoBehaviour
         {
             Debug.Log("dead");
             Time.timeScale = 1;
-            SceneManager.LoadScene("Main Menu");
+            SceneManager.LoadScene("Game Over");
         }
 
         if (vulnerable == false)
