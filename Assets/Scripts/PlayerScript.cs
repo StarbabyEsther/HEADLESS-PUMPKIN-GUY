@@ -2,13 +2,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-
+using System.Collections;
 
 public class PlayerScript : MonoBehaviour
 {
 
     Rigidbody2D rb;
     Animator animator;
+
+    SpriteRenderer spriteRenderer;
+    Color originalColor;
+    public float damageFlashDuration = 2f;
 
     Vector2 direction;
     Vector2 startPosition;
@@ -17,7 +21,7 @@ public class PlayerScript : MonoBehaviour
     public AudioClip CandleSoundEffect;
     public SoundEffectScript soundManager;
 
-    public float target_time = 5.0f;
+    public float target_time = 0.3f;
     public float speed;
     public float JumpForce;
     public int light_level;
@@ -32,6 +36,10 @@ public class PlayerScript : MonoBehaviour
         vulnerable = true;
 
         animator = GetComponent<Animator>();
+
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        originalColor = spriteRenderer.color;
+
     }
 
     // Update is called once per frame
@@ -53,7 +61,7 @@ public class PlayerScript : MonoBehaviour
             if (target_time <= 0.0f)
             {
                 vulnerable = true;
-                target_time = 3.0f;
+                target_time = 0.3f;
             }
         }
 
@@ -126,9 +134,20 @@ public class PlayerScript : MonoBehaviour
                 //vulnerable = false;
                 health -= 1;
                 vulnerable = false;
+                StartCoroutine(DamageFlash());
                 Debug.Log(health);
             }
 
+        }
+    }
+
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        GameObject go = collision.gameObject;
+
+        if (go.tag == "Ground" || go.tag == "Spike")
+        {
+            onGround = true;
         }
     }
 
@@ -138,11 +157,18 @@ public class PlayerScript : MonoBehaviour
         GameObject go = collision.gameObject;
 
         // Does the GameObject we collided with have the tag "Ground"?
-        if (go.tag == "Ground")
+        if (go.tag == "Ground" || go.tag == "Spike")
         {
             // Yes, we were on the ground.
             onGround = false;
         }
+    }
+
+    IEnumerator DamageFlash()
+    {
+        spriteRenderer.color = Color.red;
+        yield return new WaitForSeconds(damageFlashDuration);
+        spriteRenderer.color = originalColor;
     }
 
     //Death
