@@ -16176,6 +16176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   damageFlashDuration: 0.3
   CandleSoundEffect: {fileID: 8300000, guid: 0f16eb4feac246f4682bd98b8ec00873, type: 3}
+  HitSoundEffect: {fileID: 8300000, guid: 94747de6b3fe04a4c9f1f992e1d4cc34, type: 3}
   soundManager: {fileID: 515144175}
   target_time: 5
   speed: 10

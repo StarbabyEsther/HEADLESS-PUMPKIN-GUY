@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
+
 public class PlayerScript : MonoBehaviour
 {
 
@@ -19,6 +20,7 @@ public class PlayerScript : MonoBehaviour
     bool onGround;
     bool vulnerable;
     public AudioClip CandleSoundEffect;
+    public AudioClip HitSoundEffect;
     public SoundEffectScript soundManager;
 
     public float target_time = 0.3f;
@@ -135,6 +137,10 @@ public class PlayerScript : MonoBehaviour
                 health -= 1;
                 vulnerable = false;
                 StartCoroutine(DamageFlash());
+                if (soundManager != null && HitSoundEffect != null)
+                {
+                    soundManager.Play(HitSoundEffect);
+                }
                 Debug.Log(health);
             }
 
