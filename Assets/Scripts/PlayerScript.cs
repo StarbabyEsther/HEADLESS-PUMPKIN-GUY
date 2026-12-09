@@ -26,7 +26,7 @@ public class PlayerScript : MonoBehaviour
     public float target_time = 2.0f;
     public float speed;
     public float JumpForce;
-    public int light_level;
+    public float light_level;
     public int candle_count;
     public int health;
 
@@ -42,13 +42,14 @@ public class PlayerScript : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         originalColor = spriteRenderer.color;
 
+        light_level = 30.0f;
     }
 
     // Update is called once per frame
     void Update()
     {
         rb.linearVelocity = new Vector2(direction.x * speed, rb.linearVelocity.y);
-        Debug.Log(target_time);
+       
         // Check if player is dead or has fallen off the platform
         if (health <= 0 || transform.position.y < -10f)
         {
@@ -66,7 +67,13 @@ public class PlayerScript : MonoBehaviour
                 target_time = 2.0f;
             }
         }
+        
+        if (light_level > 10.0f)
+        {
+            light_level = light_level - 1f * Time.deltaTime;
+        }
 
+        
         //Control running and jumping animations
         float movementSpeed = Mathf.Abs(rb.linearVelocity.x);
         animator.SetFloat("Velocity", movementSpeed);
@@ -109,7 +116,7 @@ public class PlayerScript : MonoBehaviour
         {
             // Assuming we have collided with a health Game Object.
             candle_count += 1;
-            light_level += 1;
+            light_level += 5;
 
             // Play pickup sound
             if (soundManager != null && CandleSoundEffect != null)
