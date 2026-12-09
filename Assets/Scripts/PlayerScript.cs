@@ -23,7 +23,7 @@ public class PlayerScript : MonoBehaviour
     public AudioClip HitSoundEffect;
     public SoundEffectScript soundManager;
 
-    public float target_time = 0.3f;
+    public float target_time = 2.0f;
     public float speed;
     public float JumpForce;
     public int light_level;
@@ -48,7 +48,7 @@ public class PlayerScript : MonoBehaviour
     void Update()
     {
         rb.linearVelocity = new Vector2(direction.x * speed, rb.linearVelocity.y);
-
+        Debug.Log(target_time);
         // Check if player is dead or has fallen off the platform
         if (health <= 0 || transform.position.y < -10f)
         {
@@ -63,7 +63,7 @@ public class PlayerScript : MonoBehaviour
             if (target_time <= 0.0f)
             {
                 vulnerable = true;
-                target_time = 0.3f;
+                target_time = 2.0f;
             }
         }
 
@@ -154,6 +154,21 @@ public class PlayerScript : MonoBehaviour
         if (go.tag == "Ground" || go.tag == "Spike")
         {
             onGround = true;
+        }
+        if (go.tag == "Spike" || go.tag == "SpikeWall")
+        {
+            if (vulnerable == true)
+            {
+                //vulnerable = false;
+                health -= 1;
+                vulnerable = false;
+                StartCoroutine(DamageFlash());
+                if (soundManager != null && HitSoundEffect != null)
+                {
+                    soundManager.Play(HitSoundEffect);
+                }
+                Debug.Log(health);
+            }
         }
     }
 
