@@ -34,3 +34,12 @@ The Headless Pumpkin guy game will continue for Project 2. We will be adding mor
 - [ ] UI Timer
 - [ ] Restart button
 - [ ] Hit feedback: Sound, color
+## Group Project Reflection
+
+### What Worked Well
+
+One of the things that worked well throughout this project was our communication and distribution of responsibilities. Each group member had a clear understanding of the game's overall vision and what they needed to contribute. We divided tasks across programming, art, UI, sound design, and gameplay mechanics, allowing everyone to contribute their individual strengths. We successfully implemented several mechanics, including player movement, collectibles, enemy patrol, player damage, obstacles, and the darkness mechanic. Our ability to work independently while maintaining a shared understanding of the game helped us bring our individual contributions together into a functional and cohesive game.
+
+### What Could Be Improved
+
+One major area for improvement was time management. With different class schedules, academic responsibilities, and personal commitments, it was sometimes difficult for us to dedicate as much time to the project as we would have liked.  Moving forward, we could establish clearer internal deadlines, schedule more consistent group check-ins, and document questions and progress so that everyone remains informed, even when unable to attend meetings. Setting aside more time for development, playtesting, bug fixes, and refining gameplay mechanics could also improve the overall quality of the game.
